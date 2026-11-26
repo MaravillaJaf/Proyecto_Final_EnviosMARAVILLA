@@ -1,0 +1,80 @@
+.hidden {
+    display: none !important;
+}
+
+.nav-link {
+    color: rgba(255, 255, 255, 0.75) !important;
+    border: none;
+    background: transparent;
+    transition: all 0.2s ease;
+}
+
+.nav-link:hover {
+    color: #ffffff !important;
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.nav-link.active {
+    color: #ffffff !important;
+    background-color: #0d6efd !important;
+    font-weight: 600;
+}
+
+.badge-on {
+    background-color: #198754 !important;
+    color: #ffffff !important;
+}
+
+.badge-off {
+    background-color: #dc3545 !important;
+    color: #ffffff !important;
+}
+
+.console-output {
+    height: 220px;
+    overflow-y: auto;
+    padding: 0.75rem;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 0.78rem;
+    color: #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.log-entry {
+    border-left: 3px solid #3b82f6;
+    padding-left: 0.6rem;
+}
+
+.log-entry.ok {
+    border-left-color: #10b981;
+    color: #6ee7b7;
+}
+
+.log-entry.error {
+    border-left-color: #ef4444;
+    color: #fca5a5;
+}
+
+.btn-danger {
+    background-color: #dc3545;
+    color: #fff;
+    border: none;
+    padding: 0.25rem 0.55rem;
+    border-radius: 0.25rem;
+    font-size: 0.75rem;
+    cursor: pointer;
+}
+
+.btn-danger:hover {
+    background-color: #bb2d3b;
+}
+
+#tablaEnvios select {
+    padding: 0.2rem 0.45rem;
+    border-radius: 0.25rem;
+    border: 1px solid #ced4da;
+    font-size: 0.78rem;
+    background-color: #fff;
+}

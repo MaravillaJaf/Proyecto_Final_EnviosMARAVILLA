@@ -1,0 +1,340 @@
+{
+  "info": {
+    "_postman_id": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+    "name": "Envíos Maravilla SOA - Colección Integral de Pruebas",
+    "description": "Colección oficial de pruebas unitarias, integración de extremo a extremo, compensación distribuida y seguridad para el proyecto Envíos Maravilla SOA.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "api_key",
+      "value": "rutaexpress-key-2026",
+      "type": "string"
+    },
+    {
+      "key": "url_orquestador",
+      "value": "http://127.0.0.1:3000",
+      "type": "string"
+    },
+    {
+      "key": "url_inventario",
+      "value": "http://127.0.0.1:8001",
+      "type": "string"
+    },
+    {
+      "key": "url_logistica",
+      "value": "http://127.0.0.1:8002",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Diagnóstico de Red SOA (Health Checks)",
+      "item": [
+        {
+          "name": "Health Check Global - Orquestador (:3000)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{url_orquestador}}/api/health"
+          }
+        },
+        {
+          "name": "Health Check - Servicio Inventario (:8001)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{url_inventario}}/api/health"
+          }
+        },
+        {
+          "name": "Health Check - Servicio Logística (:8002)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{url_logistica}}/api/health"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Servicio 1: Catálogo e Inventario (:8001) - CRUD",
+      "item": [
+        {
+          "name": "GET - Listar todos los productos",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{api_key}}"
+              }
+            ],
+            "url": "{{url_inventario}}/api/productos"
+          }
+        },
+        {
+          "name": "GET - Consultar producto por código (PROD-001)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{api_key}}"
+              }
+            ],
+            "url": "{{url_inventario}}/api/productos/PROD-001"
+          }
+        },
+        {
+          "name": "POST - Registrar nuevo producto (PROD-005)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{api_key}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigo\": \"PROD-005\",\n  \"nombre\": \"Aud\\u00edfonos Studio Pro\",\n  \"categoria\": \"Audio\",\n  \"precio\": 1499.0,\n  \"peso_kg\": 0.45,\n  \"stock\": 12\n}"
+            },
+            "url": "{{url_inventario}}/api/productos"
+          }
+        },
+        {
+          "name": "PUT - Actualizar precio y stock (PROD-005)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{api_key}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"precio\": 1350.0,\n  \"stock\": 20\n}"
+            },
+            "url": "{{url_inventario}}/api/productos/PROD-005"
+          }
+        },
+        {
+          "name": "DELETE - Eliminar producto (PROD-005)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{api_key}}"
+              }
+            ],
+            "url": "{{url_inventario}}/api/productos/PROD-005"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Servicio 2: Logística y Entregas (:8002) - CRUD",
+      "item": [
+        {
+          "name": "POST - Cotizar tarifa de envío",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{api_key}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"zona\": \"NACIONAL\",\n  \"peso_total_kg\": 3.5\n}"
+            },
+            "url": "{{url_logistica}}/api/envios/cotizar"
+          }
+        },
+        {
+          "name": "GET - Listar todas las guías de envío",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{api_key}}"
+              }
+            ],
+            "url": "{{url_logistica}}/api/envios"
+          }
+        },
+        {
+          "name": "GET - Rastrear guía específica (GUIA-1000)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{api_key}}"
+              }
+            ],
+            "url": "{{url_logistica}}/api/envios/GUIA-1000"
+          }
+        },
+        {
+          "name": "PUT - Actualizar estado de entrega",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{api_key}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"EN_RUTA\"\n}"
+            },
+            "url": "{{url_logistica}}/api/envios/GUIA-1000"
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Servicio 3: Flujo Integrado de Extremo a Extremo (:3000)",
+      "item": [
+        {
+          "name": "POST - Crear Pedido Orquestado (Integra :8001 y :8002)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{api_key}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cliente_nombre\": \"Mariana Torres\",\n  \"cliente_email\": \"mariana.torres@correo.com\",\n  \"direccion\": \"Blvd. Atlixco 2304, Puebla\",\n  \"producto_codigo\": \"PROD-001\",\n  \"cantidad\": 1,\n  \"zona\": \"EXPRESS\"\n}"
+            },
+            "url": "{{url_orquestador}}/api/pedidos"
+          }
+        },
+        {
+          "name": "GET - Listar pedidos confirmados",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{api_key}}"
+              }
+            ],
+            "url": "{{url_orquestador}}/api/pedidos"
+          }
+        },
+        {
+          "name": "GET - Consultar pedido por folio (reemplazar folio)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{api_key}}"
+              }
+            ],
+            "url": "{{url_orquestador}}/api/pedidos/PED-10000"
+          }
+        },
+        {
+          "name": "DELETE - Cancelar pedido y ejecutar compensación",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{api_key}}"
+              }
+            ],
+            "url": "{{url_orquestador}}/api/pedidos/PED-10000"
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Pruebas de Seguridad y Manejo de Errores",
+      "item": [
+        {
+          "name": "ERROR 401 - Acceso sin cabecera x-api-key",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{url_orquestador}}/api/pedidos"
+          }
+        },
+        {
+          "name": "ERROR 404 - Pedido con producto inexistente",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{api_key}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cliente_nombre\": \"Prueba Error\",\n  \"cliente_email\": \"test@correo.com\",\n  \"direccion\": \"Calle Falsa 123\",\n  \"producto_codigo\": \"PROD-999\",\n  \"cantidad\": 1,\n  \"zona\": \"LOCAL\"\n}"
+            },
+            "url": "{{url_orquestador}}/api/pedidos"
+          }
+        },
+        {
+          "name": "ERROR 400 - Pedido con stock insuficiente",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{api_key}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cliente_nombre\": \"Prueba Stock\",\n  \"cliente_email\": \"stock@correo.com\",\n  \"direccion\": \"Av. Reforma 500\",\n  \"producto_codigo\": \"PROD-001\",\n  \"cantidad\": 999,\n  \"zona\": \"LOCAL\"\n}"
+            },
+            "url": "{{url_orquestador}}/api/pedidos"
+          }
+        }
+      ]
+    }
+  ]
+}

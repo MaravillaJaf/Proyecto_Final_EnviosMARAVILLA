@@ -1,0 +1,13 @@
+# Variables de entorno con credenciales reales
+.env
+
+# Entornos virtuales y caché de Python
+venv/
+__pycache__/
+*.pyc
+
+# Dependencias de Node.js
+node_modules/
+
+# Bases de datos locales SQLite
+*.db

@@ -1,0 +1,3 @@
+PORT=8002
+API_KEY=rutaexpress-key-2026
+DB_NAME=logistica.db
